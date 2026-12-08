@@ -1,31 +1,68 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f0f0f0;
-            text-align: center;
-        }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        .container {
-            margin: 100px auto;
-            max-width: 600px;
-            background-color: rgb(21, 197, 147);
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-        }
+    <title>Diamond Valuation Result</title>
 
-        h1 {
-            font-size: 24px;
-            color: #333;
-        }
-    </style>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
 </head>
+
 <body>
-    <div class="container">
-        <h1>The Diamond price will be <span id="finalResult">{{final_result}}</span></h1>
-    </div>
+
+    <nav class="navbar">
+        <div class="brand">
+            <span class="diamond-icon">◆</span>
+            DIAMOND<span class="gold">PRICE</span>
+        </div>
+        <span class="nav-label">VALUATION RESULT</span>
+    </nav>
+
+    <main class="main-container">
+
+        <div class="result-card">
+
+            <div class="eyebrow">✦ PREDICTION COMPLETED</div>
+
+            <h1>Your Estimated Diamond Value</h1>
+
+            <p class="usd-price">Indian Rupee Value</p>
+
+            <div class="main-price">
+                {{ inr_price }}
+            </div>
+
+            <div class="section-divider"></div>
+
+            <p class="usd-price">
+                Original Prediction: <strong>{{ usd_price }}</strong>
+            </p>
+
+            <p class="usd-price">
+                Exchange Rate: <strong>1 USD = ₹{{ exchange_rate }}</strong>
+            </p>
+
+            <p class="rate-note">
+                {{ rate_source }}.<br>
+                This is an estimated value based on the ML model
+                and currency conversion, not a guaranteed market price.
+            </p>
+
+            <a href="{{ url_for('predict_datapoint') }}"
+               class="back-btn">
+                ← Predict Another Diamond
+            </a>
+
+        </div>
+
+        <footer>
+            DIAMOND PRICE PREDICTION · MACHINE LEARNING PROJECT
+        </footer>
+
+    </main>
+
 </body>
 </html>
