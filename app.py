@@ -1,5 +1,7 @@
 
 import requests
+import webbrowser
+import threading
 from flask import Flask, request, render_template
 
 from src.DiamondPricePrediction.pipelines.Prediction_Pipeline import (
@@ -92,8 +94,14 @@ def predict_datapoint():
         return "Please enter valid numeric values for all measurements.", 400
 
 
-if __name__ == "__main__":
-    print("Diamond Price Prediction is running!")
-    print("Open: http://127.0.0.1:8080/")
+if __name__ == '__main__':
+    url = "http://127.0.0.1:8080/"
 
-    app.run(host="0.0.0.0", port=8080, debug=True)
+    threading.Timer(1.5, lambda: webbrowser.open(url)).start()
+
+    app.run(
+        host="127.0.0.1",
+        port=8080,
+        debug=True,
+        use_reloader=False
+    )
